@@ -15,3 +15,13 @@ yarn-error.log
 /public/css/custom-tailwind.css
 /public/js/app.*
 /public/mix-manifest.json
+
+docker-compose-dev.yml
+/storage/*.key
+/storage/pail
+/storage/app/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/
