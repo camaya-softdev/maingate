@@ -9,7 +9,7 @@
 
 namespace App\Http\Controllers\AutoGate;
 
-
+use App\Events\ScanEvent;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
@@ -656,6 +656,20 @@ class ScanGateAccess extends Controller
             }
 
             $booking_kiosk->guest_vehicles = $guest_vehicles;
+        }
+
+        if (config('app.env') === 'local') {
+            ScanEvent::dispatch('/welcome', '', [
+                'status' => 'OK',
+                'users' => '',
+                'layout' => '',
+                'booking' => $booking_kiosk,
+                'balance' => Invoice::where('booking_reference_number', $pass['booking_reference_number'])->sum('balance'),
+                'details' => $details,
+                'pass' => $pass,
+                'tap_id' => $tap->id,
+                'previous_security_check_data' => $previous_security_check_data
+            ]);
         }
 
         // Update kiosk display
